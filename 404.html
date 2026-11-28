@@ -3,14 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calm Sudoku</title>
+  <title>Page not found</title>
   <script>
-    // Any capitalisation of /CalmSudoku (e.g. /calmsudoku, /Calmsudoku/) goes to the real address.
+    // GitHub Pages addresses are case-sensitive. Any capitalisation of a game's address
+    // (e.g. /calmsudoku, /akishiddenobjects/, /Akis-Hidden-Objects) goes to the real one.
     (function () {
-      var parts = location.pathname.split('/');            // ['', 'calmsudoku', ...rest]
-      var first = (parts[1] || '').toLowerCase().replace(/[-_\s]|%20/g, '');
-      if (first === 'calmsudoku' && parts[1] !== 'CalmSudoku') {
-        location.replace('/CalmSudoku/' + parts.slice(2).join('/') + location.search + location.hash);
+      var games = {
+        calmsudoku: 'CalmSudoku',
+        akishiddenobjects: 'AkisHiddenObjects',
+        hiddenobjects: 'AkisHiddenObjects'
+      };
+      var parts = location.pathname.split('/');            // ['', 'akishiddenobjects', ...rest]
+      var first = decodeURIComponent(parts[1] || '').toLowerCase().replace(/[-_\s'’]/g, '');
+      var real = games[first];
+      if (real && parts[1] !== real) {
+        location.replace('/' + real + '/' + parts.slice(2).join('/') + location.search + location.hash);
       }
     })();
   </script>
@@ -18,11 +25,13 @@
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #f7f3ec; color: #2f3430;
            font-family: system-ui, sans-serif; text-align: center; }
     a { color: #86621a; font-weight: 700; }
+    p { margin: 0.6em 0; }
   </style>
 </head>
 <body>
   <div>
     <p>This page doesn't exist.</p>
+    <p><a href="/AkisHiddenObjects/">Play Aki's Hidden Objects</a></p>
     <p><a href="/CalmSudoku/">Play Calm Sudoku</a></p>
   </div>
 </body>
