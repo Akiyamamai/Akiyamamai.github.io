@@ -6,12 +6,10 @@
   <title>Page not found</title>
   <script>
     // GitHub Pages addresses are case-sensitive. Any capitalisation of a game's address
-    // (e.g. /calmsudoku, /akishiddenobjects/, /Akis-Hidden-Objects) goes to the real one.
+    // (e.g. /calmsudoku, /Calm-Sudoku) goes to the real one.
     (function () {
       var games = {
-        calmsudoku: 'CalmSudoku',
-        akishiddenobjects: 'AkisHiddenObjects',
-        hiddenobjects: 'AkisHiddenObjects'
+        calmsudoku: 'CalmSudoku'
       };
       var parts = location.pathname.split('/');            // ['', 'akishiddenobjects', ...rest]
       var first = decodeURIComponent(parts[1] || '').toLowerCase().replace(/[-_\s'’]/g, '');
@@ -31,7 +29,6 @@
 <body>
   <div>
     <p>This page doesn't exist.</p>
-    <p><a href="/AkisHiddenObjects/">Play Aki's Hidden Objects</a></p>
     <p><a href="/CalmSudoku/">Play Calm Sudoku</a></p>
   </div>
 </body>
